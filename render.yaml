@@ -1,0 +1,59 @@
+# Render Blueprint - 1-click portable deployment for any new Render account
+services:
+  - type: web
+    name: farmadeymuo-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Database__AutoMigrate
+        value: "true"
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__Secret
+        generateValue: true
+      - key: Jwt__Issuer
+        value: FarmaDeyMuo
+      - key: Jwt__Audience
+        value: FarmaDeyMuoClient
+      - key: Jwt__AccessTokenMinutes
+        value: "15"
+      - key: Jwt__RefreshTokenDays
+        value: "7"
+      - key: Cookies__Secure
+        value: "true"
+      - key: Cookies__SameSite
+        value: Lax
+      - key: Seed__SucursalNombre
+        value: Casa Matriz
+      - key: Seed__AdminEmail
+        sync: false
+      - key: Seed__AdminNombre
+        value: Administrador Global
+      - key: Seed__AdminPassword
+        sync: false
+      - key: Seed__AdminPin
+        sync: false
+      - key: Storage__Provider
+        value: Supabase
+      - key: Supabase__Url
+        sync: false
+      - key: Supabase__ServiceRoleKey
+        sync: false
+      - key: Supabase__BucketName
+        value: facturas-privadas
+      - key: Supabase__SignedUrlSeconds
+        value: "300"
+      - key: Ocr__Provider
+        value: Gemini
+      - key: Gemini__ApiKey
+        sync: false
+      - key: Gemini__Model
+        value: gemini-2.5-flash
+      - key: Cors__AllowedOrigins
+        sync: false

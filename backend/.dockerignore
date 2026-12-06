@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.git/
+*.user
+local_uploads/
+tests/
+.env

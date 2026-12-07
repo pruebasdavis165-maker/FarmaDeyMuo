@@ -15,20 +15,13 @@ RUN dotnet publish "FarmaDeyMuo.Api.csproj" -c Release -o /app/publish /p:UseApp
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 
-# Install curl for container HEALTHCHECK and create non-root user
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* \
-    && adduser --disabled-password --gecos "" appuser \
-    && mkdir -p /app/local_uploads \
-    && chown -R appuser:appuser /app
-USER appuser
+RUN mkdir -p /app/local_uploads && chown -R $APP_UID:$APP_UID /app
+COPY --from=build --chown=$APP_UID:$APP_UID /app/publish .
 
-COPY --from=build /app/publish .
+USER $APP_UID
 
 ENV ASPNETCORE_URLS=http://+:8080
 ENV ASPNETCORE_ENVIRONMENT=Production
 EXPOSE 8080
-
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD curl -fsS http://localhost:8080/health || exit 1
 
 ENTRYPOINT ["dotnet", "FarmaDeyMuo.Api.dll"]

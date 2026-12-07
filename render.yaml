@@ -50,9 +50,9 @@ services:
       - key: Supabase__SignedUrlSeconds
         value: "300"
       - key: Ocr__Provider
-        value: Gemini
+        value: Mock
       - key: Gemini__ApiKey
-        sync: false
+        value: ""
       - key: Gemini__Model
         value: gemini-2.5-flash
       - key: Cors__AllowedOrigins

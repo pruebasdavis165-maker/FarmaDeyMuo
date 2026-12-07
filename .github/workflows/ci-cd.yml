@@ -31,12 +31,7 @@ jobs:
         run: dotnet test --no-build -c Release --verbosity normal
 
       - name: Verify Backend Docker image builds
-        uses: docker/build-push-action@v6
-        with:
-          context: ./backend
-          file: ./backend/Dockerfile
-          push: false
-          load: false
+        run: docker build -t farmadeymuo-api:ci -f Dockerfile .
 
   frontend-ci:
     name: Frontend (Next.js Typecheck, Lint & Build)
